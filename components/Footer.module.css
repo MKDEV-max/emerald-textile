@@ -1,4 +1,2 @@
 .footer { color: var(--color-text-inverse); background: var(--color-bg-dark); }
 .inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; padding-block: var(--space-6); }
-
-.footer { background: var(--color-bg-dark) url("../public/brand/wave-tonal.webp") right bottom / auto 100% no-repeat; }
