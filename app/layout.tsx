@@ -1,37 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Serif_Display } from "next/font/google";
 import "./globals.css";
-import { StoreProvider } from "@/lib/store";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CartDrawer } from "@/components/CartDrawer";
-import { SearchOverlay } from "@/components/SearchOverlay";
-import { MobileMenu } from "@/components/MobileMenu";
-import { Toaster } from "@/components/Toaster";
-
-/*
- * Шрифты бренда — JOURNALISM (заголовки) и SF Pro Display (текст).
- * JOURNALISM — узкая контрастная капитель; у имеющегося файла нет лицензии
- * на веб-распространение, поэтому подключена Noto Serif Display (OFL)
- * в сжатом начертании и верхнем регистре — ближайшая открытая замена.
- * Текст — Inter («метрически близок к SF Pro» по брендбуку); на Apple — SF Pro.
- */
-const display = Noto_Serif_Display({
-  subsets: ["latin", "cyrillic"],
-  axes: ["wdth"],
-  variable: "--font-display-face",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
+import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://emeraldtextile.ru"),
+  metadataBase: new URL(siteUrl("/")),
   title: {
     default: "Emerald Textile — премиальный домашний текстиль",
     template: "%s — Emerald Textile",
@@ -46,11 +20,10 @@ export const metadata: Metadata = {
     siteName: "Emerald Textile",
     title: "Emerald Textile — премиальный домашний текстиль",
     description: "Текстиль, который создаёт ощущение дома. Натуральные материалы и выразительная фактура.",
-    images: [{ url: "/images/brand/bedroom-wide.jpg", width: 1802, height: 873, alt: "Спальня с текстилем Emerald Textile" }],
+    images: [{ url: siteUrl("/images/brand/bedroom-wide.jpg"), width: 1802, height: 873, alt: "Спальня с текстилем Emerald Textile" }],
   },
   twitter: { card: "summary_large_image" },
   icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/monogram-emerald.png` },
-  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
@@ -63,29 +36,21 @@ const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Emerald Textile",
-  url: "https://emeraldtextile.ru",
-  logo: "https://emeraldtextile.ru/brand/lockup-emerald.png",
+  url: siteUrl("/"),
+  logo: siteUrl("/brand/lockup-emerald.png"),
   address: { "@type": "PostalAddress", addressLocality: "Москва", addressCountry: "RU" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${display.variable} ${inter.variable}`}>
+    <html lang="ru">
       <body>
         <a href="#main" className="skip-link">
           Перейти к содержимому
         </a>
-        <StoreProvider>
-          <Header />
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-          <CartDrawer />
-          <SearchOverlay />
-          <MobileMenu />
-          <Toaster />
-        </StoreProvider>
+        <Header />
+        <main id="main" tabIndex={-1}>{children}</main>
+        <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>
     </html>

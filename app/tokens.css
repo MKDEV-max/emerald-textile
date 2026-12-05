@@ -44,7 +44,6 @@
   --color-border-faint: rgb(3 72 49 / 0.1);
   --color-overlay: rgb(19 40 28 / 0.92);    /* Night Forest 92% */
   --color-scrim: rgb(19 40 28 / 0.4);
-  --color-error: #8a2e1f;          /* тёплый кирпичный — только для ошибок форм */
 
   /* ── 05 · Typography ───────────────────────────────── */
   /*
@@ -119,7 +118,6 @@
 
   /* Тени — по брендбуку теней нет; единственная мягкая тень для выпадающих панелей */
   --shadow-none: none;
-  --shadow-panel: 0 24px 48px -24px rgb(19 40 28 / 0.18);
 
   /* Компоненты */
   --button-height: 52px;
@@ -150,17 +148,8 @@
   --duration-fast: 200ms;
   --duration: 260ms;
   --duration-slow: 300ms;
-  --duration-reveal: 700ms;
 
   --z-header: 50;
-  --z-drawer: 80;
-  --z-overlay: 90;
-  --z-toast: 100;
-}
-
-@media (max-width: 1279px) {
-  :root {
-  }
 }
 
 @media (max-width: 1023px) {
@@ -176,10 +165,5 @@
     --grid-gutter: 16px;
     --section: var(--space-8);      /* 64 mobile */
     --header-height: var(--header-height-mobile);
-  }
-}
-
-@media (max-width: 359px) {
-  :root {
   }
 }

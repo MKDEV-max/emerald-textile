@@ -38,54 +38,10 @@ export interface ImageAsset {
   kind: "interior" | "lifestyle" | "macro" | "packshot" | "detail";
 }
 
-export interface SubCategory {
-  slug: string;
-  name: string;
-}
-
 export interface Category {
   slug: CategorySlug;
   name: string;
-  shortName: string;
-  /** время суток — editorial-идентичность пространства */
-  time: string;
-  mood: string;
-  lead: string;
-  description: string;
   hero: ImageAsset;
-  seo: { title: string; description: string; text: string[] };
-  subcategories: SubCategory[];
-  editorial: { label: string; title: string; text: string; image: ImageAsset };
-}
-
-export interface Collection {
-  slug: string;
-  name: string;
-  season: string;
-  lead: string;
-  description: string;
-  materials: string[];
-  palette: ColorKey[];
-  image: ImageAsset;
-  detail: ImageAsset;
-}
-
-export interface Material {
-  slug: string;
-  name: string;
-  /** Значение фильтра «Материал» в каталоге */
-  filterNames: string[];
-  lead: string;
-  description: string;
-  feel: string;
-  properties: { label: string; value: string }[];
-  care: CareKey[];
-  careText: string;
-  image: ImageAsset;
-}
-
-export interface ProductColor {
-  key: ColorKey;
 }
 
 export interface ProductSize {
@@ -122,42 +78,4 @@ export interface Product {
   photos?: ImageAsset[];
   popularity: number;
   createdAt: string;
-}
-
-export interface CartLine {
-  id: string; // slug|color|size
-  slug: string;
-  color: ColorKey;
-  size: string;
-  qty: number;
-}
-
-export interface Article {
-  slug: string;
-  title: string;
-  lead: string;
-  category: string;
-  readTime: number;
-  date: string;
-  image: ImageAsset;
-  body: ArticleBlock[];
-  related: string[];
-}
-
-export type ArticleBlock =
-  | { type: "p"; text: string }
-  | { type: "h2"; text: string }
-  | { type: "h3"; text: string }
-  | { type: "list"; items: string[] }
-  | { type: "quote"; text: string };
-
-export interface Order {
-  number: string;
-  createdAt: string;
-  lines: CartLine[];
-  total: number;
-  delivery: string;
-  payment: string;
-  name: string;
-  city: string;
 }

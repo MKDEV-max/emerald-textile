@@ -1,21 +1,18 @@
-/**
- * Настройки сайта.
- *
- * DEMO: это демонстрационная витрина. Реальных контактов, шоурума и приёма
- * платежей нет, поэтому поля контактов пустые — соответствующие блоки
- * не выводятся вовсе, вместо того чтобы показывать шаблонные «+7 (000)…».
- * Для запуска заполните значения и подключите API в lib/api/orders.ts.
- */
-export const SITE = {
-  name: "Emerald Textile",
-  demo: true,
-  contacts: {
-    email: null as string | null,
-    phone: null as string | null,
-    showroom: null as string | null,
-  },
-  freeShippingFrom: 10000,
+const base = process.env.GITHUB_PAGES === "1"
+  ? "https://mkdev-max.github.io/emerald-textile"
+  : "https://emeraldtextile.ru";
+
+export function siteUrl(path: string) {
+  const suffix = process.env.GITHUB_PAGES === "1" && path === "/catalog" ? "/" : "";
+  return `${base}${path}${suffix}`;
+}
+
+export const CONTACTS: { email: string | null; phone: string | null; showroom: string | null } = {
+  email: null,
+  phone: null,
+  showroom: null,
 };
 
-export const DEMO_NOTE =
-  "Демонстрационная витрина: товары, цены и характеристики иллюстративные, заказы и оплата не обрабатываются.";
+export function assetPath(path: string) {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}

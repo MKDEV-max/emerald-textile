@@ -1041,7 +1041,3 @@ export const PRODUCTS: Product[] = seeds.map((s, i) => ({
   popularity: s.popularity ?? 50,
   createdAt: s.createdAt ?? "2026-01-01",
 }));
-
-export function getProduct(slug: string): Product | undefined {
-  return PRODUCTS.find((p) => p.slug === slug);
-}

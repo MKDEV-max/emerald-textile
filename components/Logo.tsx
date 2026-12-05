@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetPath } from "@/lib/site";
 
 /**
  * Логотип используется только из исходного файла (брендбук, «03 · Logo»):
@@ -30,7 +31,7 @@ export function Logo({
   return (
     <Image
       className={className}
-      src={`/brand/${file}-${tone}.png`}
+      src={assetPath(`/brand/${file}-${tone}.png`)}
       alt="Emerald Textile"
       width={width}
       height={height}
