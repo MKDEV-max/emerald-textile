@@ -1,2 +1,2 @@
-:HL["/emerald-textile/_next/static/chunks/1sguk_54-_svn.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"X-LlZUux4J6N-k2IEJcHZ"}
+:HL["/emerald-textile/_next/static/chunks/36ypzvw2s938t.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"QFuSxqjV8fRcoYWIiBlER"}
