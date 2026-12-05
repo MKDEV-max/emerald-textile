@@ -1,8 +1,4 @@
 User-Agent: *
 Allow: /
-Disallow: /cart
-Disallow: /checkout
-Disallow: /account
-Disallow: /wishlist
 
-Sitemap: https://emeraldtextile.ru/sitemap.xml
+Sitemap: https://mkdev-max.github.io/emerald-textile/sitemap.xml
